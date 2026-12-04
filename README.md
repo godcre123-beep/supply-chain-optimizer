@@ -1,5 +1,11 @@
 # ChainPulse AI — Multi-Agent Supply Chain & Procurement Optimizer
 
+[![CI](https://github.com/godcre123-beep/supply-chain-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/godcre123-beep/supply-chain-optimizer/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-0.2.62-1C3C3C)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+
 A production-ready **Agentic AI Procurement & Supply Chain Operations Platform** powered by **LangGraph**, **FastAPI**, and **React (Vite + Tailwind CSS)**. Three specialized autonomous agents collaborate over a typed shared state to audit warehouse inventory risks, optimize multi-vendor sourcing trade-offs, enforce a **₹5,00,000** cycle budget cap, and pause high-value Purchase Orders (**> ₹1,00,000**) at a stateful **Human-in-the-Loop (HITL)** approval breakpoint.
 
 ---
@@ -53,6 +59,16 @@ flowchart TD
 | **1. Inventory & Demand Analyst** | `inventory_analyst` | `calculate_inventory_metrics_tool` | Computes Safety Stock $\max(\lceil 1.65 \cdot \sigma \cdot \sqrt{L} \rceil, \lceil 0.30 \cdot d \cdot L \rceil)$, Reorder Point $\lceil d \cdot L \rceil + \text{SS}$, and Days of Supply. Flags `CRITICAL` ($\text{stock} \le d \cdot L$) and `HIGH` ($\text{stock} \le \text{ROP}$) SKUs. |
 | **2. Supplier & Cost Negotiator** | `supplier_negotiator` | `query_supplier_catalog_tool` | Queries multi-vendor quotes per flagged SKU, enforces MOQs, captures bulk tier discounts, and optimizes weighted Cost vs. Transit SLA vs. Reliability scores (`45%` speed weight on `CRITICAL` vs. `45%` cost weight on `HIGH`). |
 | **3. Procurement & Compliance** | `procurement_compliance` | `check_budget_constraint_tool`, `evaluate_hitl_policy_tool` | Prioritizes `CRITICAL` SKUs first under a **₹5,00,000** cycle cap (`DEFERRED_BUDGET` if exceeded), auto-approves POs `<= ₹1,00,000`, and interrupts the graph for **Human-in-the-Loop Approval** on POs `> ₹1,00,000`. |
+
+---
+
+## Live UI Previews
+
+### 3-Agent Pipeline, Budget Guard & Human-in-the-Loop (HITL) Approval Queue
+![ChainPulse AI Dashboard and HITL Queue](docs/screenshots/dashboard-hitl.png)
+
+### Agent 1 — Warehouse SKU Inventory & Stockout Risk Matrix
+![Inventory and Stockout Risk Matrix](docs/screenshots/inventory-risk-matrix.png)
 
 ---
 
