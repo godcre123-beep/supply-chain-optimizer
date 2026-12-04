@@ -214,7 +214,7 @@ Open **http://localhost:5173** (or **http://127.0.0.1:5173**). The UI immediatel
 
 ---
 
-## Resume Bullet Points (Tailored for AI Engineering / Agentic AI at Elipis AI)
+## Resume Bullet Points (Tailored for AI Engineering / Agentic AI at Elip AI)
 
 - **Architected a Stateful Multi-Agent Procurement Engine in LangGraph:** Designed and deployed a 3-agent autonomous workflow (`Inventory Analyst`, `Supplier Negotiator`, `Compliance Officer`) sharing a typed `StateGraph` with tool bindings and `MemorySaver` checkpointing, reducing manual stockout triage across 12+ industrial SKUs to a single automated execution pass.
 - **Engineered Production-Grade Human-in-the-Loop (HITL) & Policy Guardrails:** Implemented deterministic financial guardrails (`check_budget_constraint_tool` enforcing a ₹5,00,000 cycle cap and `evaluate_hitl_policy_tool` gating POs `> ₹1,00,000` via LangGraph `interrupt_before` breakpoints) with live checkpoint resumption and deferred-budget re-allocation APIs.
